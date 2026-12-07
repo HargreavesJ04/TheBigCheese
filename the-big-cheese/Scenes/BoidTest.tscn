@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://bx4w8b25uxvf2" path="res://rooms/room_udl.tscn" id="17_u5s1j"]
 [ext_resource type="PackedScene" uid="uid://l2iup3phvfq3" path="res://rooms/room_dlr.tscn" id="18_ssc4k"]
 [ext_resource type="PackedScene" uid="uid://3dm6so05ptxm" path="res://rooms/room_all.tscn" id="19_feyhl"]
+[ext_resource type="PackedScene" uid="uid://c2yxrxn3fx01i" path="res://rooms/room_straight_vert_cool.tscn" id="20_u5s1j"]
+[ext_resource type="PackedScene" uid="uid://cskt2bfyyqo0a" path="res://rooms/room_straight_hor_cool2.tscn" id="21_ssc4k"]
 
 [node name="Node2D" type="Node2D" unique_id=1772905984]
 
@@ -65,7 +67,7 @@ position = Vector2(1483, 1023)
 
 [node name="DungeonGenerator" type="Node2D" parent="." unique_id=1146671962]
 script = ExtResource("4_1pgml")
-room_scenes = Array[PackedScene]([ExtResource("7_ah8o3"), ExtResource("8_cfmdy"), ExtResource("9_ddo4c"), ExtResource("10_u5s1j"), ExtResource("11_ssc4k"), ExtResource("12_feyhl"), ExtResource("13_20wg6"), ExtResource("14_tturg"), ExtResource("5_82e0k"), ExtResource("6_jf0cp"), ExtResource("14_1pgml"), ExtResource("15_82e0k"), ExtResource("16_ddo4c"), ExtResource("17_u5s1j"), ExtResource("18_ssc4k"), ExtResource("19_feyhl")])
+room_scenes = Array[PackedScene]([ExtResource("7_ah8o3"), ExtResource("8_cfmdy"), ExtResource("9_ddo4c"), ExtResource("10_u5s1j"), ExtResource("11_ssc4k"), ExtResource("12_feyhl"), ExtResource("13_20wg6"), ExtResource("14_tturg"), ExtResource("5_82e0k"), ExtResource("6_jf0cp"), ExtResource("14_1pgml"), ExtResource("15_82e0k"), ExtResource("16_ddo4c"), ExtResource("17_u5s1j"), ExtResource("18_ssc4k"), ExtResource("19_feyhl"), ExtResource("20_u5s1j"), ExtResource("21_ssc4k")])
 dungeon_width = 10
 dungeon_height = 10
 max_rooms = 100
