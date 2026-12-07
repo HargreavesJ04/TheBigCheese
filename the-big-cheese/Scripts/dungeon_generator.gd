@@ -1,8 +1,15 @@
 
 extends Node2D
 
+@export var roomSizeX = 288
+@export var roomSizeY = 304
+@export var roomScale = 12
+
+var trueX = roomSizeX * roomScale
+var trueY = roomSizeY * roomScale
+
 @export var room_scenes: Array[PackedScene] = []
-@export var room_size: Vector2i = Vector2i(2880, 3040)
+@export var room_size: Vector2i = Vector2i(trueX, trueY)
 @export var dungeon_width: int = 6
 @export var dungeon_height: int = 6
 @export var max_rooms: int = 15
@@ -103,53 +110,7 @@ func generate_dungeon() -> void:
 
 		visited[next_pos] = true
 		active.append(next_pos)
-	
-	#for attempt in range(generation_attempts):
-		#var path: Array[Vector2i] = [Vector2i.ZERO]
-		#var visited: Dictionary = {Vector2i.ZERO: true}
-#
-		#while path.size() < target:
-			#var current = path.back()
-			#var choices: Array[Vector2i] = []
-#
-			#for direction in DIRECTIONS:
-				#var next_pos = current + direction
-#
-				#if not is_inside_grid(next_pos):
-					#continue
-#
-				#if visited.has(next_pos):
-					#continue
-#
-				#choices.append(next_pos)
-#
-			#if choices.is_empty():
-				#break
-#
-			#var next_pos: Vector2i = choices.pick_random()
-			#path.append(next_pos)
-			#visited[next_pos] = true
-#
-		#if path.size() > best_path.size():
-			#best_path = path.duplicate()
-#
-		#if best_path.size() == target:
-			#break
-#
-	#for i in range(best_path.size()):
-		#var pos = best_path[i]
-		#var doors: Array[bool] = [false, false, false, false]
-#
-		#if i > 0:
-			#var previous = best_path[i - 1]
-			#doors[direction_between(pos, previous)] = true
-#
-		#if i < best_path.size() - 1:
-			#var next_pos = best_path[i + 1]
-			#doors[direction_between(pos, next_pos)] = true
-#
-		#grid[pos] = doors
-#
+
 	for pos in grid:
 		place_room(pos)
 

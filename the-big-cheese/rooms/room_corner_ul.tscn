@@ -159,7 +159,7 @@ sources/0 = SubResource("TileSetAtlasSource_sjnbj")
 
 [node name="Room" type="Node2D" unique_id=1996872275]
 z_index = -1
-scale = Vector2(10, 10)
+scale = Vector2(12, 12)
 script = ExtResource("1_pryq5")
 door_up = true
 door_left = true
