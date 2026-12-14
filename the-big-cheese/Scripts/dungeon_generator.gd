@@ -1,4 +1,3 @@
-
 extends Node2D
 
 @export var room_scenes: Array[PackedScene] = []
@@ -212,10 +211,10 @@ func GetPathableTiles() -> Dictionary:
 	var TileSize = 16
 	
 	#If walkable, val is true, if not, val is false
-	var TileMap: Dictionary = {}
+	var TileMapArray: Dictionary = {}
 	
 	for room in get_children():
-		if !room.is_queued_for_deletion():
+		#if !room.is_queued_for_deletion():
 			var Layers := room.find_children("*", "TileMapLayer", true, false)
 			for i: TileMapLayer in Layers:
 				var UsedRect: Rect2i = i.get_used_rect()
@@ -223,7 +222,8 @@ func GetPathableTiles() -> Dictionary:
 				for x in range(UsedRect.position.x, UsedRect.end.x):
 					for y in range(UsedRect.position.y, UsedRect.end.y):
 						var Cell := Vector2i(x, y)
-						
-			
-			
-			
+						if i.get_cell_tile_data(Cell) && i.name == "Floor":
+							TileMapArray[y][x] = true
+						elif i.get_cell_tile_data(Cell) && i.name == "Walls":
+							TileMapArray[y][x] = false
+	return TileMapArray

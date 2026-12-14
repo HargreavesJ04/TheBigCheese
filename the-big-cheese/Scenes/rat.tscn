@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cy8k3gqwbgl88" path="res://Assets/rat.jpg" id="1_f5n7k"]
 [ext_resource type="Script" uid="uid://b0lwqp5tkxb3h" path="res://Scenes/RatFlockingJH.gd" id="1_p0vde"]
+[ext_resource type="Script" uid="uid://cskpvn2dg315b" path="res://Scripts/Pathfinding.gd" id="3_qaslg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t7va1"]
 size = Vector2(441.11115, 434.99985)
@@ -18,3 +19,6 @@ texture = ExtResource("1_f5n7k")
 position = Vector2(-4.058221, -5.3999424)
 scale = Vector2(0.705822, 0.7200005)
 shape = SubResource("RectangleShape2D_t7va1")
+
+[node name="Pathfinding" type="Node" parent="." unique_id=1328256452]
+script = ExtResource("3_qaslg")
