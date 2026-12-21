@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://ci578fstwlslu"]
+
+[ext_resource type="PackedScene" uid="uid://drn125ufkejw2" path="res://Scenes/player.tscn" id="1_g7sct"]
+[ext_resource type="PackedScene" uid="uid://c0i7g8mv1j58h" path="res://Scenes/rat.tscn" id="2_8kt8u"]
+[ext_resource type="Script" uid="uid://dmqgc0ksjmcc1" path="res://Scripts/dungeon_generator.gd" id="4_1pgml"]
+[ext_resource type="PackedScene" uid="uid://cx0u0ya08ojxn" path="res://rooms/room_straight_hor.tscn" id="5_82e0k"]
+[ext_resource type="PackedScene" uid="uid://dtu6sxlb260wn" path="res://rooms/room_straight_vert.tscn" id="6_jf0cp"]
+[ext_resource type="PackedScene" uid="uid://chcf4tm36r7hv" path="res://rooms/room_corner_dl.tscn" id="7_ah8o3"]
+[ext_resource type="PackedScene" uid="uid://cgg4qhw5g2twd" path="res://rooms/room_corner_dr.tscn" id="8_cfmdy"]
+[ext_resource type="PackedScene" uid="uid://kememnylveud" path="res://rooms/room_corner_ul.tscn" id="9_ddo4c"]
+[ext_resource type="PackedScene" uid="uid://dkevduwqtoivx" path="res://rooms/room_corner_ur.tscn" id="10_u5s1j"]
+[ext_resource type="PackedScene" uid="uid://by7wyixci5s5g" path="res://rooms/room_end_down.tscn" id="11_ssc4k"]
+[ext_resource type="PackedScene" uid="uid://dkcaj5qtkgsiy" path="res://rooms/room_end_left.tscn" id="12_feyhl"]
+[ext_resource type="PackedScene" uid="uid://cmcx8h2f2k2xy" path="res://rooms/room_end_right.tscn" id="13_20wg6"]
+[ext_resource type="PackedScene" uid="uid://s2ehgsrdmk6s" path="res://rooms/room_udr.tscn" id="14_1pgml"]
+[ext_resource type="PackedScene" uid="uid://cdanmssphi15y" path="res://rooms/room_end_up.tscn" id="14_tturg"]
+[ext_resource type="PackedScene" uid="uid://bkukxxmvnale" path="res://rooms/room_straight_hor_cool.tscn" id="15_82e0k"]
+[ext_resource type="PackedScene" uid="uid://cuecho47utplr" path="res://rooms/room_ulr.tscn" id="16_ddo4c"]
+[ext_resource type="PackedScene" uid="uid://bx4w8b25uxvf2" path="res://rooms/room_udl.tscn" id="17_u5s1j"]
+[ext_resource type="PackedScene" uid="uid://l2iup3phvfq3" path="res://rooms/room_dlr.tscn" id="18_ssc4k"]
+[ext_resource type="PackedScene" uid="uid://3dm6so05ptxm" path="res://rooms/room_all.tscn" id="19_feyhl"]
+[ext_resource type="PackedScene" uid="uid://c2yxrxn3fx01i" path="res://rooms/room_straight_vert_cool.tscn" id="20_u5s1j"]
+[ext_resource type="PackedScene" uid="uid://cskt2bfyyqo0a" path="res://rooms/room_straight_hor_cool2.tscn" id="21_ssc4k"]
+
+[node name="Node2D" type="Node2D" unique_id=1772905984]
+
+[node name="Player" parent="." unique_id=576139313 instance=ExtResource("1_g7sct")]
+position = Vector2(379, 227)
+
+[node name="Rat" parent="." unique_id=1674442989 instance=ExtResource("2_8kt8u")]
+position = Vector2(-50, 544)
+alignmentWeight = 1.0
+separationWeight = 2.5
+
+[node name="Rat2" parent="." unique_id=1985350727 instance=ExtResource("2_8kt8u")]
+position = Vector2(1023, 351)
+alignmentWeight = 1.0
+separationWeight = 2.5
+
+[node name="Rat3" parent="." unique_id=180509393 instance=ExtResource("2_8kt8u")]
+position = Vector2(15, -151)
+alignmentWeight = 1.0
+separationWeight = 2.5
+
+[node name="Rat4" parent="." unique_id=1888030652 instance=ExtResource("2_8kt8u")]
+position = Vector2(1703, 521)
+alignmentWeight = 1.0
+separationWeight = 2.5
+
+[node name="Rat5" parent="." unique_id=1043185756 instance=ExtResource("2_8kt8u")]
+position = Vector2(-1580, -592)
+
+[node name="Rat6" parent="." unique_id=1889986317 instance=ExtResource("2_8kt8u")]
+position = Vector2(-260, -632)
+
+[node name="Rat7" parent="." unique_id=1881603155 instance=ExtResource("2_8kt8u")]
+position = Vector2(-841, 757)
+
+[node name="Rat8" parent="." unique_id=502498003 instance=ExtResource("2_8kt8u")]
+position = Vector2(1641, -238)
+
+[node name="Rat9" parent="." unique_id=1088180789 instance=ExtResource("2_8kt8u")]
+position = Vector2(1375, -947)
+
+[node name="Rat10" parent="." unique_id=1875352972 instance=ExtResource("2_8kt8u")]
+position = Vector2(1483, 1023)
+
+[node name="DungeonGenerator" type="Node2D" parent="." unique_id=1146671962]
+script = ExtResource("4_1pgml")
+room_scenes = Array[PackedScene]([ExtResource("7_ah8o3"), ExtResource("8_cfmdy"), ExtResource("9_ddo4c"), ExtResource("10_u5s1j"), ExtResource("11_ssc4k"), ExtResource("12_feyhl"), ExtResource("13_20wg6"), ExtResource("14_tturg"), ExtResource("5_82e0k"), ExtResource("6_jf0cp"), ExtResource("14_1pgml"), ExtResource("15_82e0k"), ExtResource("16_ddo4c"), ExtResource("17_u5s1j"), ExtResource("18_ssc4k"), ExtResource("19_feyhl"), ExtResource("20_u5s1j"), ExtResource("21_ssc4k")])
+dungeon_width = 10
+dungeon_height = 10
+max_rooms = 100
+branch_chance = 1.0
