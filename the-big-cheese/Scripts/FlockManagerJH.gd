@@ -183,7 +183,7 @@ func _update_cluster_targets() -> void:
 		var rawTarget: Vector2 = _get_raw_target(_clusters[i], i, k)
 		_clusters[i].target = _query_pathfinder(_clusters[i].centroid, rawTarget)
 
-
+#if I or someone else wanted to make more states you would initalize the logic here
 func _get_raw_target(cluster: Cluster, idx: int, totalK: int) -> Vector2:
 	if not is_instance_valid(player):
 		return cluster.centroid
