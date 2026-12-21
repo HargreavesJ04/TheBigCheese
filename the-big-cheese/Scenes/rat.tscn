@@ -18,3 +18,11 @@ texture = ExtResource("1_f5n7k")
 position = Vector2(-4.058221, -5.3999424)
 scale = Vector2(0.705822, 0.7200005)
 shape = SubResource("RectangleShape2D_t7va1")
+
+[node name="StateLabel" type="Label" parent="." unique_id=242053699]
+offset_left = -127.0
+offset_top = -225.0
+offset_right = 113.0
+offset_bottom = -164.0
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 50

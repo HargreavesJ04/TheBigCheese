@@ -11,9 +11,10 @@ class_name RatFlockingJH
 @export var alignmentWeight: float = 1.5 # weight to steer toward the average heading of the flock
 @export var cohesionWeight: float = 1.0 # weight to steer to the average center position of the flock
 @export var separationWeight: float = 3.5 # weight to steer away from other boids
-@export var targetWeight: float = 5.0 # weight for seeking the target (player)
+@export var targetWeight: float = 7.0 # weight for seeking the target (player)
 @export var clusterRepulsionWeight: float = 1.0 # pushes different packs apart
 
+@onready var stateLabel: Label = get_node_or_null("StateLabel")
 var _mediator: FlockManagerJH = null
 
 
@@ -41,8 +42,13 @@ func _physics_process(delta: float) -> void:
 
 	if velocity.length_squared() > 0.0:
 		rotation = velocity.angle()
-
-
+	#better for demonstration this changes the label text to the rats current state 
+	if stateLabel: 
+		var stateName: String = _mediator.get_boid_current_state(self)
+		var clusterID: int = _mediator.get_boid_cluster_index(self)
+		stateLabel.text = "%d: %s" % [clusterID, stateName]
+		stateLabel.rotation = -rotation
+		
 # Movement
 
 func _calculate_steering() -> Vector2:

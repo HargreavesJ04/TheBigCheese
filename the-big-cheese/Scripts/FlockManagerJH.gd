@@ -11,9 +11,9 @@ class Cluster:
 	var target: Vector2 = Vector2.ZERO
 
 #Algorithm constants 
-const MIN_BOIDS_PER_CLUSTER: int = 3
+const MIN_BOIDS_PER_CLUSTER: int = 2
 const RECLUSTER_INTERVAL: float = 0.35
-const MAX_ITERATIONS: int = 8
+const MAX_ITERATIONS: int = 4
 const CONVERGENCE_SQ: float = 4.0
 
 # Inspector references and tuning
@@ -95,6 +95,21 @@ func get_cluster_next_corner(boid: RatFlockingJH) -> Vector2:
 		return cluster.target
 	return player.global_position if is_instance_valid(player) else boid.global_position
 
+
+	#debugging to see what state each rat has been assigned (this is then used in RatFlocking and updates a label) 
+func get_boid_current_state(boid: RatFlockingJH) -> String:
+	var cluster: Cluster = _boidCluster.get(boid)
+	if cluster:
+		return ClusterState.keys()[cluster.state]
+	return "UNASSIGNED"
+	
+func get_boid_cluster_index(boid: RatFlockingJH) -> int:
+	var cluster: Cluster = _boidCluster.get(boid)
+	return _clusters.find(cluster) 
+		
+		
+		
+
 func _run_kmeans() -> void:
 	var maxK: int = maxi(1, _boids.size() / MIN_BOIDS_PER_CLUSTER)
 	var k: int = mini(clusterCount, maxK)
@@ -142,7 +157,7 @@ func _run_kmeans() -> void:
 		if converged:
 			break
 
-	#Refresh lookup dictionary (boid -> Cluster)
+	#Refresh lookup dictionary boid -> Cluster
 	_boidCluster.clear()
 	for c in _clusters:
 		for boid in c.members:
@@ -180,16 +195,20 @@ func _get_raw_target(cluster: Cluster, idx: int, totalK: int) -> Vector2:
 	match cluster.state:
 		ClusterState.CHASE:
 			return playerPos
+			
 		ClusterState.AMBUSH:
 			if playerVel.length_squared() > 10.0:
 				return playerPos + playerVel.normalized() * offsetDistance
 			return playerPos
+			
 		ClusterState.FLANK:
 			var angle: float = (TAU / maxi(1, totalK)) * idx
 			return playerPos + Vector2.from_angle(heading + angle) * offsetDistance
+			
 		ClusterState.FLEE:
 			var away: Vector2 = (cluster.centroid - playerPos).normalized()
 			return cluster.centroid + away * (offsetDistance * 2.0)
+			
 		ClusterState.SCATTER:
 			if not scatterPoints.is_empty():
 				return scatterPoints[idx % scatterPoints.size()]
