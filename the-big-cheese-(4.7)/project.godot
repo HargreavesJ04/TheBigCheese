@@ -1,0 +1,36 @@
+config_version=5
+
+[application]
+
+config/name="TheBigCheese (4.7)"
+config/description="Group project of 4 chuds"
+run/main_scene="uid://ci578fstwlslu"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="uid://cexsih5untln3"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[global_group]
+
+Boids="The rats baby"
+Walls="like clash of clans "
+Player=""
+TargetBoid="target boid that others will group to "
+
+[input]
+
+cheese={
+"deadzone": 0.2,
+"events": []
+}
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
