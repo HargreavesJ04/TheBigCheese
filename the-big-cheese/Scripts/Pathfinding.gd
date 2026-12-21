@@ -4,12 +4,18 @@ class_name Pathfinding
 extends Node
 
 @onready var DungeonGenerator: Node2D = get_node_or_null("../DungeonGenerator")
+var TilemapArray: Dictionary
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	DungeonGenerator.RoomsGenerated.connect(_GetTilemap)
 
-func Pathfind() -> void:
+func Pathfind(GoalTile) -> void:
+	
+	var Unvisited: Array[Array]
+	var Distance: Array[Array]
+	
+	OpenList.append(StartTile, GoalTile)
 	
 	#Pathfinding order:
 		#Pathfind through rooms first.
@@ -50,4 +56,4 @@ func Pathfind() -> void:
 	pass
 
 func _GetTilemap() -> void:
-	var TilemapArray: Dictionary = DungeonGenerator.GetPathableTiles()
+	TilemapArray = DungeonGenerator.GetPathableTiles()
