@@ -1,20 +1,20 @@
 
 extends Node2D
 
-@export var roomSizeX = 288
-@export var roomSizeY = 304
-@export var roomScale = 12
+@export var roomSizeX:int
+@export var roomSizeY:int
+@export var roomScale:float
 
 var trueX = roomSizeX * roomScale
 var trueY = roomSizeY * roomScale
 
 @export var room_scenes: Array[PackedScene] = []
 @export var room_size: Vector2i = Vector2i(trueX, trueY)
-@export var dungeon_width: int = 6
-@export var dungeon_height: int = 6
-@export var max_rooms: int = 15
-@export_range(0.0, 1.0, 0.05) var branch_chance: float = 0.7
-@export var generation_attempts: int = 1000
+@export var dungeon_width: int
+@export var dungeon_height: int
+@export var max_rooms: int
+@export_range(0.0, 1.0, 0.05) var branch_chance: float
+@export var generation_attempts: int
 
 const DIRECTIONS = [
 	Vector2i.UP,
