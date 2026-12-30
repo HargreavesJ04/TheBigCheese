@@ -10,50 +10,41 @@ var TilemapArray: Dictionary
 func _ready() -> void:
 	DungeonGenerator.RoomsGenerated.connect(_GetTilemap)
 
-func Pathfind(GoalTile) -> void:
+func Pathfind(GoalTile, StartTile) -> Dictionary:
 	
-	var Unvisited: Array[Array]
-	var Distance: Array[Array]
+	var Distance: Dictionary = {}
+	var Previous: Dictionary = {}
 	
-	OpenList.append(StartTile, GoalTile)
-	
-	#Pathfinding order:
-		#Pathfind through rooms first.
-		#When in each room, pathfind to nearest door to next room.
-	#Pathfind to random location when not in range of player
-	#Pathfind towards player (location updated every 5 seconds), when in rough range of the player.
-	#Pathfind exctly to the player, if player is in sight/same room.
-	
-	#Take first cell position
-	#A* to final position:
-		#Keep a list of all prior searched cells, with costs applied.
-		#Loop through all unsearched cells, and add cost.
-		#Return the lowest cost path.
-	#Return output path as an array of cells.
-	
-	#OpenList = []
-	#ClosedList = []
-	#OpenList.append(StartTile)
-	#	
-	#	While OpenList.size() > 0:
-	#		OpenList.find(LowestFCell)
-	#		ClosedList.append(LowestFCell)
-	#		OpenList.remove(LowestFCell)
-	#		CurrentCell = Cell
-	#		for AdjacentCells:
-	#			if (NotWalkable || ClosedList.find(Cell)):
-	#				#ContinueLoop
-	#			if (not OpenList.find(Cell)):
-	#				OpenList.append(Cell)
-	#				Cell.Parent = CurrentCell
-	#			else:
-	#				if GCost < OtherGCost:
-	#					Cell.Parent = CurrentCell
-	#					Recalc G & F scores
-	#		if (ClosedList.find(TargetCell)):
-	#			break
-	
-	pass
+	for Node in TilemapArray.keys():
+		Distance[Node] = INF
+		Previous[Node] = null
+		
+	Distance[StartTile] = 0.0
+	var Unvisited: Array = [[0.0, StartTile]]
+	while not Unvisited.is_empty():
+		var LowestCostIndex = 0
+		for i in range(1, Unvisited.size()):
+			if Unvisited[i][0] < Unvisited[LowestCostIndex][0]:
+				LowestCostIndex = i
+		
+		var Current: Array = Unvisited.pop_at(LowestCostIndex)
+		var CurrentNodeDist: float = Current[0]
+		var NodeID: Variant = Current[1]
+		
+		if CurrentNodeDist > Distance[NodeID]:
+			continue
+		
+		for edge in TilemapArray.get(NodeID, []):
+			var Neighbour: Variant = edge[0]
+			var Weight: float = edge[1]
+			var NewDistance: float = CurrentNodeDist + Weight
+		
+			if NewDistance < Distance.get(Neighbour, INF):
+				Distance[Neighbour] = NewDistance
+				Previous[Neighbour] = NodeID
+				Unvisited.append([NewDistance, Neighbour])
+				
+	return {"Distance": Distance, "Previous": Previous}
 
 func _GetTilemap() -> void:
 	TilemapArray = DungeonGenerator.GetPathableTiles()
