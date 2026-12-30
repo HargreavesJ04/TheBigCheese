@@ -17,6 +17,7 @@ var trueY = roomSizeY * roomScale
 
 #Signal added by Cassius, to make a map for the pathfinding.
 signal RoomsGenerated
+@export var AreRoomsGenerated = false
 
 const DIRECTIONS = [
 	Vector2i.UP,
@@ -117,6 +118,7 @@ func generate_dungeon() -> void:
 		place_room(pos)
 		
 	RoomsGenerated.emit()
+	AreRoomsGenerated = true
 
 
 func direction_between(from: Vector2i, to: Vector2i) -> int:

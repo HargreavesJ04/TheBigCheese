@@ -9,15 +9,17 @@ var TilemapArray: Dictionary
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	DungeonGenerator.RoomsGenerated.connect(_GetTilemap)
+	if DungeonGenerator.AreRoomsGenerated:
+		_GetTilemap()
 
 func Pathfind(GoalTile, StartTile) -> Dictionary:
 	
 	var Distance: Dictionary = {}
 	var Previous: Dictionary = {}
 	
-	for Node in TilemapArray.keys():
-		Distance[Node] = INF
-		Previous[Node] = null
+	for N in TilemapArray.keys():
+		Distance[N] = INF
+		Previous[N] = null
 		
 	Distance[StartTile] = 0.0
 	var Unvisited: Array = [[0.0, StartTile]]

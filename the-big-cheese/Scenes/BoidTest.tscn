@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://c2yxrxn3fx01i" path="res://rooms/room_straight_vert_cool.tscn" id="20_u5s1j"]
 [ext_resource type="PackedScene" uid="uid://cskt2bfyyqo0a" path="res://rooms/room_straight_hor_cool2.tscn" id="21_ssc4k"]
 [ext_resource type="Script" uid="uid://df4w8fwr1687r" path="res://Scripts/FlockManagerJH.gd" id="22_feyhl"]
+[ext_resource type="Script" uid="uid://cskpvn2dg315b" path="res://Scripts/Pathfinding.gd" id="23_20wg6"]
 
 [node name="Node2D" type="Node2D" unique_id=1772905984]
 
@@ -76,3 +77,6 @@ branch_chance = 1.0
 
 [node name="FlockManager" type="Node" parent="." unique_id=1495569471]
 script = ExtResource("22_feyhl")
+
+[node name="Pathfinding" type="Node" parent="." unique_id=629130570]
+script = ExtResource("23_20wg6")
