@@ -30,123 +30,41 @@ position = Vector2(379, 227)
 
 [node name="Rat" parent="." unique_id=1674442989 instance=ExtResource("2_8kt8u")]
 position = Vector2(-50, 544)
-speed = null
-max_force = null
-perceptionRadius = null
-separationRadius = null
 alignmentWeight = 1.0
-cohesionWeight = null
 separationWeight = 2.5
-targetWeight = null
-clusterRepulsionWeight = null
 
 [node name="Rat2" parent="." unique_id=1985350727 instance=ExtResource("2_8kt8u")]
 position = Vector2(1023, 351)
-speed = null
-max_force = null
-perceptionRadius = null
-separationRadius = null
 alignmentWeight = 1.0
-cohesionWeight = null
 separationWeight = 2.5
-targetWeight = null
-clusterRepulsionWeight = null
 
 [node name="Rat3" parent="." unique_id=180509393 instance=ExtResource("2_8kt8u")]
 position = Vector2(15, -151)
-speed = null
-max_force = null
-perceptionRadius = null
-separationRadius = null
 alignmentWeight = 1.0
-cohesionWeight = null
 separationWeight = 2.5
-targetWeight = null
-clusterRepulsionWeight = null
 
 [node name="Rat4" parent="." unique_id=1888030652 instance=ExtResource("2_8kt8u")]
 position = Vector2(1703, 521)
-speed = null
-max_force = null
-perceptionRadius = null
-separationRadius = null
 alignmentWeight = 1.0
-cohesionWeight = null
 separationWeight = 2.5
-targetWeight = null
-clusterRepulsionWeight = null
 
 [node name="Rat5" parent="." unique_id=1043185756 instance=ExtResource("2_8kt8u")]
-position = Vector2(-1580, -592)
-speed = null
-max_force = null
-perceptionRadius = null
-separationRadius = null
-alignmentWeight = null
-cohesionWeight = null
-separationWeight = null
-targetWeight = null
-clusterRepulsionWeight = null
+position = Vector2(795, -710)
 
 [node name="Rat6" parent="." unique_id=1889986317 instance=ExtResource("2_8kt8u")]
 position = Vector2(-260, -632)
-speed = null
-max_force = null
-perceptionRadius = null
-separationRadius = null
-alignmentWeight = null
-cohesionWeight = null
-separationWeight = null
-targetWeight = null
-clusterRepulsionWeight = null
 
 [node name="Rat7" parent="." unique_id=1881603155 instance=ExtResource("2_8kt8u")]
-position = Vector2(-841, 757)
-speed = null
-max_force = null
-perceptionRadius = null
-separationRadius = null
-alignmentWeight = null
-cohesionWeight = null
-separationWeight = null
-targetWeight = null
-clusterRepulsionWeight = null
+position = Vector2(1002, -94)
 
 [node name="Rat8" parent="." unique_id=502498003 instance=ExtResource("2_8kt8u")]
 position = Vector2(1641, -238)
-speed = null
-max_force = null
-perceptionRadius = null
-separationRadius = null
-alignmentWeight = null
-cohesionWeight = null
-separationWeight = null
-targetWeight = null
-clusterRepulsionWeight = null
 
 [node name="Rat9" parent="." unique_id=1088180789 instance=ExtResource("2_8kt8u")]
 position = Vector2(1375, -947)
-speed = null
-max_force = null
-perceptionRadius = null
-separationRadius = null
-alignmentWeight = null
-cohesionWeight = null
-separationWeight = null
-targetWeight = null
-clusterRepulsionWeight = null
 
 [node name="Rat10" parent="." unique_id=1875352972 instance=ExtResource("2_8kt8u")]
 position = Vector2(1483, 1023)
-speed = null
-max_force = null
-perceptionRadius = null
-separationRadius = null
-alignmentWeight = null
-cohesionWeight = null
-separationWeight = null
-targetWeight = null
-clusterRepulsionWeight = null
 
 [node name="DungeonGenerator" type="Node2D" parent="." unique_id=1146671962]
 script = ExtResource("4_1pgml")
