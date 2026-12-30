@@ -18,7 +18,7 @@ const CONVERGENCE_SQ: float = 4.0
 
 # Inspector references and tuning
 @export var player: Node2D
-@export var pathfinder: Node = null #Cassius' A* manager
+@export var pathfinder: Node = get_node_or_null("../Pathfinding") #Cassius' A* manager
 @export var clusterCount: int = 3
 @export var offsetDistance: float = 200.0
 @export var scatterPoints: Array[Vector2] = []
