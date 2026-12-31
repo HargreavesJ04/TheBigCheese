@@ -185,6 +185,8 @@ func GetPathableTiles() -> Dictionary:
 				for x in range(UsedRect.position.x, UsedRect.end.x):
 					for y in range(UsedRect.position.y, UsedRect.end.y):
 						var Cell := Vector2i(x, y)
+						if i.get_cell_tile_data(Cell) && not TileMapArray.has(y):
+							TileMapArray[y] = {}
 						if i.get_cell_tile_data(Cell) && i.name == "Floor":
 							TileMapArray[y][x] = true
 						elif i.get_cell_tile_data(Cell) && i.name == "Walls":
