@@ -12,7 +12,7 @@ func _ready() -> void:
 	if DungeonGenerator.AreRoomsGenerated:
 		_GetTilemap()
 
-func Pathfind(GoalTile, StartTile) -> Dictionary:
+func Pathfind(GoalTile, StartTile) -> Array:
 	
 	var Distance: Dictionary = {}
 	var Previous: Dictionary = {}
@@ -33,6 +33,9 @@ func Pathfind(GoalTile, StartTile) -> Dictionary:
 		var CurrentNodeDist: float = Current[0]
 		var NodeID: Variant = Current[1]
 		
+		if NodeID == GoalTile:
+			break
+		
 		if CurrentNodeDist > Distance[NodeID]:
 			continue
 		
@@ -45,8 +48,19 @@ func Pathfind(GoalTile, StartTile) -> Dictionary:
 				Distance[Neighbour] = NewDistance
 				Previous[Neighbour] = NodeID
 				Unvisited.append([NewDistance, Neighbour])
-				
-	return {"Distance": Distance, "Previous": Previous}
+	
+	var ShortestPath: Array = []
+	var CurrentStep: Variant = GoalTile
+	
+	if Distance.get(GoalTile, INF) == INF:
+		return ShortestPath
+		
+	while CurrentStep != null:
+		ShortestPath.append(CurrentStep)
+		CurrentStep = Previous.get(CurrentStep, null)
+	ShortestPath.reverse()
+	
+	return ShortestPath
 
 func _GetTilemap() -> void:
 	TilemapArray = DungeonGenerator.GetPathableTiles()
