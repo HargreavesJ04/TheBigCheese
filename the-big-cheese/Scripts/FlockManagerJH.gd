@@ -218,7 +218,6 @@ func _get_raw_target(cluster: Cluster, idx: int, totalK: int) -> Vector2:
 
 
 func _query_pathfinder(fromPos: Vector2, targetPos: Vector2) -> Vector2:
-	#cassius swap "get_next_point" for whatever method name your A* is exposing in its manager
-	if is_instance_valid(pathfinder) and pathfinder.has_method("get_next_point"):
-		return pathfinder.get_next_point(fromPos, targetPos)
+	if is_instance_valid(pathfinder) and pathfinder.has_method("Pathfind"):
+		return pathfinder.Pathfind(targetPos, fromPos)
 	return targetPos
