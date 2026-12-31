@@ -219,5 +219,7 @@ func _get_raw_target(cluster: Cluster, idx: int, totalK: int) -> Vector2:
 
 func _query_pathfinder(fromPos: Vector2, targetPos: Vector2) -> Vector2:
 	if is_instance_valid(pathfinder) and pathfinder.has_method("Pathfind"):
+		#Pathfinder returns an Array, containing each tile from start to end, along the shortest path.
+		#You will need to change _update_cluster_targets to match the output from the pathfind func.
 		return pathfinder.Pathfind(targetPos, fromPos)
 	return targetPos
